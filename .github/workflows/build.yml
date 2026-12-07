@@ -659,13 +659,13 @@ jobs:
       # Runs after every context patch that touches drivers/misc (SDP900, NTSync)
       # and only appends at end-of-file anchors, so their order cannot collide.
       - name: Integrate KRILIKD exec gate (opt-in)
-        if: contains(inputs.feature_set, 'EXECGATE') && (inputs.version == 'android14-6.1' || inputs.version == 'android15-6.6' || inputs.version == 'android16-6.12')
+        if: contains(inputs.feature_set, 'EXECGATE') && (inputs.version == 'android13-5.15' || inputs.version == 'android14-6.1' || inputs.version == 'android15-6.6' || inputs.version == 'android16-6.12')
         uses: ./.github/actions/krilikd-exec-gate
         with:
           version: ${{ inputs.version }}
 
       - name: Note exec gate is not integrated for this family
-        if: contains(inputs.feature_set, 'EXECGATE') && !(inputs.version == 'android14-6.1' || inputs.version == 'android15-6.6' || inputs.version == 'android16-6.12')
+        if: contains(inputs.feature_set, 'EXECGATE') && !(inputs.version == 'android13-5.15' || inputs.version == 'android14-6.1' || inputs.version == 'android15-6.6' || inputs.version == 'android16-6.12')
         shell: bash
         run: |
           echo "::warning::KRILIKD exec gate is reviewed for android14-6.1, android15-6.6 and android16-6.12 only; not integrated into ${{ inputs.version }}."
@@ -810,7 +810,7 @@ jobs:
             fi
           fi
           case "${{ inputs.version }}" in
-            android14-6.1|android15-6.6|android16-6.12)
+            android13-5.15|android14-6.1|android15-6.6|android16-6.12)
               if [[ "+${{ inputs.feature_set }}+" == *"+EXECGATE+"* ]]; then
                 REQUIRE+=(--require app.krilikd_exec_gate)
               fi

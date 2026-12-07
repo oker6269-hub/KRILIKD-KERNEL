@@ -15,9 +15,9 @@ runs:
       run: |
         set -euo pipefail
         case "${{ inputs.version }}" in
-          android14-6.1|android15-6.6|android16-6.12) ;;
+          android13-5.15|android14-6.1|android15-6.6|android16-6.12) ;;
           *)
-            echo "::error::KRILIKD exec gate has only been reviewed for android14-6.1, android15-6.6 and android16-6.12" >&2
+            echo "::error::KRILIKD exec gate has only been reviewed for android13-5.15, android14-6.1, android15-6.6 and android16-6.12" >&2
             exit 1
             ;;
         esac

@@ -25,6 +25,7 @@ import sys
 from pathlib import Path
 
 FAMILIES = {
+    "android13-5.15": (5, 15),
     "android14-6.1": (6, 1),
     "android15-6.6": (6, 6),
     "android16-6.12": (6, 12),
