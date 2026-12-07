@@ -110,7 +110,7 @@ on:
         type: boolean
         default: true
       compatibility_patches:
-        description: "Compatibility patches: both, ptrace only, unicode only, or none; +exec-gate adds the opt-in KriZygisk exec gate (6.1/6.6/6.12)"
+        description: "Compatibility patches: both, ptrace only, unicode only, or none; +exec-gate adds the opt-in KriZygisk exec gate (5.15/6.1/6.6/6.12)"
         type: choice
         options:
           - both
