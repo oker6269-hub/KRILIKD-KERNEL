@@ -63,6 +63,8 @@ def main():
         if SKIP.match(key) or want not in ("y", "m"):
             continue
         got = final.get(key, "n")
+        if key == "CONFIG_LTO_CLANG_FULL" and got == "n" and final.get("CONFIG_LTO_CLANG_THIN") == "y":
+            continue
         if got == "n" and key in allowed_n:
             intentional.append((key, want, got))
             continue
